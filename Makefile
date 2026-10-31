@@ -1,4 +1,4 @@
-.PHONY: build run lint test cover
+.PHONY: build run lint test cover mocks
 
 build:
 	go build -o bin/shop ./cmd/shop
@@ -15,3 +15,6 @@ test:
 cover:
 	go test -race -coverprofile=coverage.out ./...
 	go tool cover -func=coverage.out | tail -1
+
+mocks:
+	mockery

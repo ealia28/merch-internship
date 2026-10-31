@@ -1,0 +1,13 @@
+# Конфиг mockery v3: генерация моков для интерфейсов сервисного слоя.
+# Запуск: make mocks (моки коммитятся, чтобы тесты работали без mockery).
+template: testify
+dir: "{{.InterfaceDir}}/mocks"
+pkgname: mocks
+filename: "{{.InterfaceName | snakecase}}.go"
+structname: "Mock{{.InterfaceName}}"
+force-file-write: true
+packages:
+  github.com/ealia28/avito-merch2025internship/internal/service:
+    interfaces:
+      UserRepository:
+      TokenGenerator:
