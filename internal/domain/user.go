@@ -15,4 +15,5 @@ type User struct {
 var (
 	ErrUserNotFound = errors.New("user not found")
 	ErrUserExists   = errors.New("user already exists")
+	ErrItemNotFound = errors.New("item not found")
 )
