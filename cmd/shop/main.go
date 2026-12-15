@@ -43,6 +43,17 @@ func run(logger *slog.Logger) error {
 
 	mux := http.NewServeMux()
 
+	buyRepo := storage.BuyRepo{}
+
+	txMananger := storage.NewTransactionManager(pool)
+
+	buySvc := service.NewBuyService(&buyRepo, txMananger)
+
+	buyHandler := handler.NewBuyHandler(buySvc)
+
+	mux.Handle("GET /api/buy/{item}",
+		handler.RequireAuthenticator(tokens, http.HandlerFunc(buyHandler.Buy)))
+
 	mux.HandleFunc("GET /health", func(w http.ResponseWriter, _ *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
 		w.WriteHeader(http.StatusOK)

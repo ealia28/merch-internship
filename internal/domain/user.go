@@ -13,7 +13,8 @@ type User struct {
 
 // Errors related to user operations.
 var (
-	ErrUserNotFound = errors.New("user not found")
-	ErrUserExists   = errors.New("user already exists")
-	ErrItemNotFound = errors.New("item not found")
+	ErrUserNotFound      = errors.New("user not found")
+	ErrUserExists        = errors.New("user already exists")
+	ErrItemNotFound      = errors.New("item not found")
+	ErrInsufficientFunds = errors.New("insufficient funds")
 )

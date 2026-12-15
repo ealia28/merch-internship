@@ -30,6 +30,10 @@ func (h *BuyHandler) Buy(w http.ResponseWriter, r *http.Request) {
 	}
 
 	if err := h.buyer.Buy(r.Context(), userID, item); err != nil {
+		if errors.Is(err, domain.ErrInsufficientFunds) {
+			writeError(w, http.StatusBadRequest, "insufficient funds")
+			return
+		}
 		if errors.Is(err, domain.ErrItemNotFound) {
 			writeError(w, http.StatusBadRequest, "item not found")
 			return
@@ -40,4 +44,10 @@ func (h *BuyHandler) Buy(w http.ResponseWriter, r *http.Request) {
 
 	w.WriteHeader(http.StatusOK)
 	w.Write([]byte("purchase successful"))
+}
+
+func NewBuyHandler(buyer Buyer) *BuyHandler {
+	return &BuyHandler{
+		buyer: buyer,
+	}
 }
